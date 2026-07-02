@@ -9,6 +9,14 @@ export default defineConfig({
     ? { port: Number(env.PORT), strictPort: true }
     : undefined,
   build: {
-    target: "es2022"
+    target: "es2022",
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        mergePdf: "merge-pdf/index.html",
+        rotatePdf: "rotate-pdf/index.html",
+        pdfMcpServer: "pdf-mcp-server/index.html"
+      }
+    }
   }
 });

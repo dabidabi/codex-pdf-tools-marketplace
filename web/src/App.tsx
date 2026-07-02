@@ -26,13 +26,40 @@ import type {
 
 GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
-const EXAMPLES = [
-  "Inspect this PDF",
-  "Extract pages 1-3",
-  "Delete page 2",
-  "Rotate page 1 by 90",
-  "Merge all PDFs"
-];
+type PageScenario = {
+  title: string;
+  description: string;
+  examples: string[];
+};
+
+const DEFAULT_SCENARIO: PageScenario = {
+  title: "Edit PDFs by chatting.",
+  description: "Merge, split, extract, delete, rotate, or reorder pages — just say what you need.",
+  examples: ["Inspect this PDF", "Extract pages 1-3", "Delete page 2", "Rotate page 1 by 90", "Merge all PDFs"]
+};
+
+const PAGE_SCENARIOS: Record<string, PageScenario> = {
+  "/merge-pdf": {
+    title: "Merge PDFs online.",
+    description: "Add two or more PDFs, then type a merge command. Your files stay in your browser.",
+    examples: ["Merge all PDFs", "Inspect this PDF", "Extract pages 1-3"]
+  },
+  "/rotate-pdf": {
+    title: "Rotate PDF pages.",
+    description: "Upload a PDF, choose pages and an angle, then preview the rotated result locally.",
+    examples: ["Rotate page 1 by 90", "Rotate all pages 90", "Inspect this PDF"]
+  },
+  "/pdf-mcp-server": {
+    title: "PDF tools for AI agents.",
+    description: "Use the web studio here, or install the lightweight MCP server for Claude Code, Codex, and compatible agents.",
+    examples: ["Inspect this PDF", "Merge all PDFs", "Rotate page 1 by 90"]
+  }
+};
+
+function pageScenario(): PageScenario {
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  return PAGE_SCENARIOS[path] ?? DEFAULT_SCENARIO;
+}
 
 export function App() {
   const [documents, setDocuments] = useState<LocalPdfDocument[]>([]);
@@ -47,6 +74,7 @@ export function App() {
   const [limit, setLimit] = useState(10);
   const [isDragging, setIsDragging] = useState(false);
   const [previewScroll, setPreviewScroll] = useState({ visible: false, top: 0, height: 0 });
+  const scenario = useMemo(pageScenario, []);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const messagesRef = useRef<HTMLDivElement | null>(null);
@@ -390,10 +418,10 @@ export function App() {
         <div className="messages" ref={messagesRef}>
           {messages.length === 0 ? (
             <div className="empty-chat">
-              <h1>Edit PDFs by chatting.</h1>
-              <p>Merge, split, extract, delete, rotate, or reorder pages — just say what you need.</p>
+              <h1>{scenario.title}</h1>
+              <p>{scenario.description}</p>
               <div className="suggestions">
-                {EXAMPLES.map((example) => (
+                {scenario.examples.map((example) => (
                   <button key={example} type="button" className="suggestion" onClick={() => pickExample(example)}>
                     {example}
                   </button>

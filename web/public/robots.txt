@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pdf-tools-web-9ik.pages.dev/sitemap.xml

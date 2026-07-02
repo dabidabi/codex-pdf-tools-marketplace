@@ -15,6 +15,19 @@ Live demo: https://pdf-tools-web-9ik.pages.dev
 
 PDF files stay in the browser. The API receives only text commands and PDF metadata.
 
+## SEO Pages
+
+The app has separate static HTML entry points that all mount the same React tool:
+
+- `/` - main PDF Studio page
+- `/merge-pdf/` - merge PDF landing page
+- `/rotate-pdf/` - rotate PDF landing page
+- `/pdf-mcp-server/` - developer/MCP landing page
+
+Each page has its own title, description, canonical URL, Open Graph tags, and JSON-LD. The React app reads the current path and changes the empty-state copy and example prompts for that search intent.
+
+`public/robots.txt` points crawlers to `public/sitemap.xml`.
+
 ## Local Development
 
 ```bash
