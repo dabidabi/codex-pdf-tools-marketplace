@@ -38,6 +38,13 @@ const DEFAULT_SCENARIO: PageScenario = {
   examples: ["Inspect this PDF", "Extract pages 1-3", "Delete page 2", "Rotate page 1 by 90", "Merge all PDFs"]
 };
 
+const SEO_LINKS = [
+  { href: "/", label: "PDF Studio" },
+  { href: "/merge-pdf/", label: "Merge PDFs" },
+  { href: "/rotate-pdf/", label: "Rotate PDF" },
+  { href: "/pdf-mcp-server/", label: "PDF MCP Server" }
+];
+
 const PAGE_SCENARIOS: Record<string, PageScenario> = {
   "/merge-pdf": {
     title: "Merge PDFs online.",
@@ -427,6 +434,13 @@ export function App() {
                   </button>
                 ))}
               </div>
+              <nav className="seo-links" aria-label="PDF Studio pages">
+                {SEO_LINKS.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
             </div>
           ) : (
             messages.map((message) => (
